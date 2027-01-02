@@ -839,7 +839,12 @@ let drag=null;
 cv.onpointerdown=e=>{const r=cv.getBoundingClientRect(),k=W/r.width,i=(e.clientX-r.left)*k<640?0:1;if(!P[i].photo)return;cv.setPointerCapture(e.pointerId);drag={i,k,x:e.clientX,y:e.clientY,dx:P[i].dx,dy:P[i].dy}};
 cv.onpointermove=e=>{if(!drag)return;P[drag.i].dx=drag.dx+(e.clientX-drag.x)*drag.k;P[drag.i].dy=drag.dy+(e.clientY-drag.y)*drag.k;paint()};
 cv.onpointerup=cv.onpointercancel=()=>drag=null;
-$('title').oninput=$('sub').oninput=paint;$('n0').oninput=$('n1').oninput=setYt;
+$('title').oninput=()=>{
+  currentYt=$('title').value.replace(/\*/g,'').replace(/\s+/g,' ').trim();
+  setYt();
+  paint();
+};
+$('sub').oninput=paint;$('n0').oninput=$('n1').oninput=setYt;
 $('newTitle').onclick=$('cat').onchange=newTitle;
 $('shuffle').onclick=()=>{let n;do n=Math.floor(Math.random()*T.length);while(n===tpl);setTpl(n);newTitle()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('yt').value)}catch{$('yt').select();document.execCommand('copy')}$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy title',1500)};
